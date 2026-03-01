@@ -4,6 +4,30 @@ A command-line interface for [Splitwise](https://www.splitwise.com) — manage e
 
 Covers the entire [Splitwise API v3.0](https://dev.splitwise.com/).
 
+## Installation
+
+### Quick install
+
+**macOS / Linux:**
+
+```bash
+curl -sSL https://raw.githubusercontent.com/hewliyang/splitwise-cli/main/install.sh | bash
+```
+
+**Windows (PowerShell):**
+
+```powershell
+irm https://raw.githubusercontent.com/hewliyang/splitwise-cli/main/install.ps1 | iex
+```
+
+### Build from source
+
+```bash
+git clone https://github.com/hewliyang/splitwise-cli.git
+cd splitwise-cli
+go build -o splitwise-cli .
+```
+
 ## Setup
 
 ### 1. Get your API key
@@ -13,13 +37,7 @@ Covers the entire [Splitwise API v3.0](https://dev.splitwise.com/).
 3. On the app details page, click **Generate API Key**
 4. Copy the key
 
-### 2. Build
-
-```bash
-go build -o splitwise-cli .
-```
-
-### 3. Authenticate
+### 2. Authenticate
 
 ```bash
 # Option A: save to ~/.splitwise-cli
