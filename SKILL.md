@@ -7,17 +7,20 @@ description: Manage Splitwise expenses, groups, friends, and balances from the c
 
 A Go CLI that covers the entire Splitwise API v3.0.
 
-## Prerequisites
+## Troubleshooting
 
-- The user must have already configured their API key via `./splitwise-cli auth <key>` or `SPLITWISE_API_KEY` env var
-- If not configured, prompt the user to set it up — never attempt to create or retrieve API keys
-
-### Build
+If `which splitwise-cli` returns nothing, the binary is not installed. Install it:
 
 ```bash
-cd /Users/m1a1/Developer/splitwise-cli
-go build -o splitwise-cli .
+# macOS / Linux
+curl -sSL https://raw.githubusercontent.com/hewliyang/splitwise-cli/main/install.sh | bash
 ```
+
+If the API key is not configured (`splitwise-cli me` returns an error), ask the user to:
+1. Go to https://secure.splitwise.com/apps, log in, register an app, and generate an API key
+2. Run `splitwise-cli auth <their-key>`
+
+Never attempt to create, retrieve, or manage API keys on behalf of the user.
 
 ## Commands
 
@@ -25,69 +28,69 @@ All commands support `--json` for raw JSON output.
 
 ### User
 ```bash
-./splitwise-cli me                             # Current user info
-./splitwise-cli user <id>                      # Lookup user by ID
-./splitwise-cli update-user <id> key=value ... # Update user fields
+splitwise-cli me                             # Current user info
+splitwise-cli user <id>                      # Lookup user by ID
+splitwise-cli update-user <id> key=value ... # Update user fields
 ```
 
 ### Groups
 ```bash
-./splitwise-cli groups                         # List all groups
-./splitwise-cli group <id>                     # Group details + member balances + debts
-./splitwise-cli create-group "Name" --type trip --simplify
-./splitwise-cli delete-group <id>
-./splitwise-cli restore-group <id>
-./splitwise-cli add-to-group <group_id> --user-id <uid>
-./splitwise-cli add-to-group <group_id> --email a@b.com --first Ada --last Lovelace
-./splitwise-cli remove-from-group <group_id> <user_id>
+splitwise-cli groups                         # List all groups
+splitwise-cli group <id>                     # Group details + member balances + debts
+splitwise-cli create-group "Name" --type trip --simplify
+splitwise-cli delete-group <id>
+splitwise-cli restore-group <id>
+splitwise-cli add-to-group <group_id> --user-id <uid>
+splitwise-cli add-to-group <group_id> --email a@b.com --first Ada --last Lovelace
+splitwise-cli remove-from-group <group_id> <user_id>
 ```
 
 ### Friends
 ```bash
-./splitwise-cli friends                        # List friends with balances
-./splitwise-cli friend <id>                    # Friend details
-./splitwise-cli add-friend email@example.com --first Ada --last Lovelace
-./splitwise-cli delete-friend <id>
+splitwise-cli friends                        # List friends with balances
+splitwise-cli friend <id>                    # Friend details
+splitwise-cli add-friend email@example.com --first Ada --last Lovelace
+splitwise-cli delete-friend <id>
 ```
 
 ### Expenses
 ```bash
-./splitwise-cli expenses --group <id> --limit 20 --after 2024-01-01
-./splitwise-cli expense <id>                   # Full expense details with shares
+splitwise-cli expenses --group <id> --limit 20 --after 2024-01-01
+splitwise-cli expense <id>                   # Full expense details with shares
 
 # Equal split (you pay)
-./splitwise-cli create-expense --desc "Dinner" --cost 60 --group <id> --split-equally --currency SGD
+splitwise-cli create-expense --desc "Dinner" --cost 60 --group <id> --split-equally --currency SGD
 
 # Custom shares — anyone can be the payer via paid_share
 # Format: --user <user_id>:<paid_share>:<owed_share>
-./splitwise-cli create-expense --desc "Groceries" --cost 50 --group <id> \
+splitwise-cli create-expense --desc "Groceries" --cost 50 --group <id> \
   --user 111:50:25 \
   --user 222:0:25
 
-./splitwise-cli update-expense <id> --cost 75 --desc "Updated description"
-./splitwise-cli delete-expense <id>
-./splitwise-cli restore-expense <id>
+splitwise-cli update-expense <id> --cost 75 --desc "Updated description"
+splitwise-cli delete-expense <id>
+splitwise-cli restore-expense <id>
 ```
 
 ### Comments
 ```bash
-./splitwise-cli comments <expense_id>
-./splitwise-cli create-comment <expense_id> "message here"
-./splitwise-cli delete-comment <comment_id>
+splitwise-cli comments <expense_id>
+splitwise-cli create-comment <expense_id> "message here"
+splitwise-cli delete-comment <comment_id>
 ```
 
 ### Notifications
 ```bash
-./splitwise-cli notifications --limit 10
-./splitwise-cli notifications --after 2024-06-01T00:00:00Z
+splitwise-cli notifications --limit 10
+splitwise-cli notifications --after 2024-06-01T00:00:00Z
 ```
 
 ### Other
 ```bash
-./splitwise-cli currencies                     # All supported currency codes
-./splitwise-cli categories                     # Expense categories (use subcategory IDs when creating)
-./splitwise-cli balances                       # Overall balances across all friends
-./splitwise-cli balances --group <id>          # Balances within a specific group
+splitwise-cli currencies                     # All supported currency codes
+splitwise-cli categories                     # Expense categories (use subcategory IDs when creating)
+splitwise-cli balances                       # Overall balances across all friends
+splitwise-cli balances --group <id>          # Balances within a specific group
 ```
 
 ## Notes
@@ -96,4 +99,3 @@ All commands support `--json` for raw JSON output.
 - Some endpoints return 200 even on failure — the CLI checks `success` / `errors` fields automatically
 - User arrays in the API use flattened format `users__{index}__{property}` — the CLI handles this via `--user` flags
 - `--split-equally` assumes the authenticated user is the payer; use `--user` flags to set a different payer
-- The API key is a Bearer token for the user's personal account — never attempt to create, retrieve, or manage API keys on behalf of the user
