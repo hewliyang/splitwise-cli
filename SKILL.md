@@ -7,29 +7,16 @@ description: Manage Splitwise expenses, groups, friends, and balances from the c
 
 A Go CLI that covers the entire Splitwise API v3.0.
 
-## Setup
+## Prerequisites
 
-### Get an API key
-
-1. Go to [https://secure.splitwise.com/apps](https://secure.splitwise.com/apps) and log in
-2. Register an application (any name, callback URL `http://localhost`)
-3. Generate an API key on the app details page
+- The user must have already configured their API key via `./splitwise-cli auth <key>` or `SPLITWISE_API_KEY` env var
+- If not configured, prompt the user to set it up — never attempt to create or retrieve API keys
 
 ### Build
 
 ```bash
 cd /Users/m1a1/Developer/splitwise-cli
 go build -o splitwise-cli .
-```
-
-### Authenticate
-
-```bash
-# Save key to ~/.splitwise-cli
-./splitwise-cli auth <api-key>
-
-# Or use env var
-export SPLITWISE_API_KEY=<api-key>
 ```
 
 ## Commands
@@ -109,4 +96,4 @@ All commands support `--json` for raw JSON output.
 - Some endpoints return 200 even on failure — the CLI checks `success` / `errors` fields automatically
 - User arrays in the API use flattened format `users__{index}__{property}` — the CLI handles this via `--user` flags
 - `--split-equally` assumes the authenticated user is the payer; use `--user` flags to set a different payer
-- The API key is a Bearer token for your personal account — treat it like a password
+- The API key is a Bearer token for the user's personal account — never attempt to create, retrieve, or manage API keys on behalf of the user
